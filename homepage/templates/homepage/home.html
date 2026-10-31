@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Игры в лазертаг</h2>
+<p>Просмотр и фильтрация игр лазертага по аренам.</p>
+{% if error %}
+<p class="empty">{{ error }}</p>
+{% else %}
+<p>Всего игр: {{ games|length }}.</p>
+{% endif %}
+<p>
+    <a href="{% url 'arena_list' %}">Арены</a> |
+    <a href="{% url 'game_list' %}">Список игр</a>
+</p>
+{% endblock %}

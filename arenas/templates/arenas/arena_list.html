@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Арены</h2>
+{% if error %}<p class="empty">{{ error }}</p>{% endif %}
+<ul>
+{% for a in arenas %}
+    <li><strong>{{ a.name }}</strong> — вместимость {{ a.capacity }}, тип: {{ a.arena_kind }}</li>
+{% empty %}
+    <li class="empty">Арены не найдены.</li>
+{% endfor %}
+</ul>
+{% endblock %}

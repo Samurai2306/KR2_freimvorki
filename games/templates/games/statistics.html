@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Статистика игр</h2>
+<p>Режимы, в которых больше одной игры (HAVING COUNT(*) &gt; 1).</p>
+{% if error %}<p class="empty">{{ error }}</p>{% endif %}
+<table>
+    <tr><th>Режим</th><th>Количество</th></tr>
+    {% for row in stats %}
+    <tr><td>{{ row.game_mode }}</td><td>{{ row.cnt }}</td></tr>
+    {% empty %}
+    <tr><td colspan="2" class="empty">Нет данных.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

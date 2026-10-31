@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Игры в лазертаг</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+    <img src="{% static 'img/logo.png' %}" alt="Логотип" class="logo">
+    <h1>Игры в лазертаг</h1>
+    <nav>
+        <a href="{% url 'home' %}">Главная</a>
+        <a href="{% url 'arena_list' %}">Арены</a>
+        <a href="{% url 'game_list' %}">Игры</a>
+        <a href="{% url 'statistics' %}">Статистика</a>
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

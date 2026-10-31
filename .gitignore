@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.exe
+.env
+.venv/
+venv/
+.idea/
+.vscode/
+db.sqlite3
+FAILIC_NA_ZASHITU.md
+*.bak

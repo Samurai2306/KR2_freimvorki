@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}
+<p class="empty">{{ error }}</p>
+{% else %}
+<h2>{{ game.title }}</h2>
+<p>Режим: {{ game.game_mode|upper }}</p>
+<p>Дата: {{ game.start_date|date:"d.m.Y H:i" }}</p>
+<p>Длительность: {{ game.duration }} мин.</p>
+<p>Игроков: {{ game.players }}</p>
+<p>Статус:
+    {% if game.status == "запланирована" %}Набор в команды
+    {% elif game.status == "идёт" %}Бой идёт
+    {% elif game.status == "завершена" %}Итоги подведены
+    {% else %}{{ game.status }}{% endif %}
+</p>
+<p>Арена: {{ game.arena_name|default:"Арена не указана" }}</p>
+<p>Вместимость: {{ game.capacity }}</p>
+<p>Тип арены: {{ game.arena_kind }}</p>
+<p><a href="{% url 'game_list' %}">← К списку игр</a></p>
+{% endif %}
+{% endblock %}

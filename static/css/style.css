@@ -1,0 +1,102 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f0f4f8;
+    color: #222;
+}
+
+header {
+    background: #1a5f4a;
+    color: #fff;
+    padding: 12px 20px;
+}
+
+header h1 {
+    margin: 8px 0;
+    font-size: 1.4rem;
+}
+
+.logo {
+    height: 48px;
+    vertical-align: middle;
+}
+
+nav a {
+    color: #c8f0e0;
+    margin-right: 14px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 16px;
+}
+
+h2 {
+    color: #1a5f4a;
+}
+
+.filters {
+    background: #fff;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #ccc;
+}
+
+.filters label {
+    margin-right: 12px;
+}
+
+.game-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.game-card {
+    background: #fff;
+    border: 1px solid #bbb;
+    padding: 12px 16px;
+}
+
+.game-card h3 {
+    margin-top: 0;
+}
+
+.empty {
+    color: #a00;
+    font-style: italic;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background: #1a5f4a;
+    color: #fff;
+}
+
+.extra {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #ccc;
+}
+
+.toggle-btn {
+    cursor: pointer;
+}

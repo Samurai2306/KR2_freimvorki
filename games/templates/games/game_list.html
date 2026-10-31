@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список игр</h2>
+
+<form method="get" class="filters">
+    <label>Мин. игроков:
+        <input type="number" name="players" value="{{ players }}" min="0">
+    </label>
+    <label>Сортировка:
+        <select name="sort">
+            <option value="date_desc" {% if sort == "date_desc" %}selected{% endif %}>Дата ↓</option>
+            <option value="date_asc" {% if sort == "date_asc" %}selected{% endif %}>Дата ↑</option>
+            <option value="players_desc" {% if sort == "players_desc" %}selected{% endif %}>Игроки ↓</option>
+            <option value="players_asc" {% if sort == "players_asc" %}selected{% endif %}>Игроки ↑</option>
+        </select>
+    </label>
+    <label>Лимит:
+        <input type="number" name="limit" value="{{ limit }}" min="1" max="100">
+    </label>
+    <button type="submit">Применить</button>
+</form>
+
+{% if error %}<p class="empty">{{ error }}</p>{% endif %}
+
+<div class="game-list">
+{% for game in games %}
+    {% include "games/includes/game_card.html" %}
+{% empty %}
+    <p class="empty">Игры не найдены.</p>
+{% endfor %}
+</div>
+{% endblock %}
